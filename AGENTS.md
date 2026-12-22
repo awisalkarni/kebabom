@@ -27,7 +27,7 @@ See [docs/prd.md](docs/prd.md) for the full product requirements.
 ## Conventions
 
 - TypeScript strict mode (verbatim module syntax, no unused locals)
-- Low-poly stylized visuals, bright colors, toon lighting, ACES tone mapping
+- Hybrid 2D/3D art: cel-shaded 3D (3-step `gradientMap` + ink-outline shells), hand-painted procedural canvas textures, ACES tone mapping, UnrealBloom + grain/vignette/chromatic-aberration post pass
 - Fixed-timestep physics (60 Hz accumulator) decoupled from render loop
 - Three.js r185: use `THREE.Timer` (not `Clock`) and `PCFShadowMap` (not `PCFSoftShadowMap`)
 - Zustand stores use the vanilla entrypoint (`zustand/vanilla`) — no React
@@ -47,9 +47,21 @@ The simulation is split from rendering so the same game logic runs headless in N
 - `src/server/nodePhysics.ts` — Node `SimPhysics` adapter over `@dimforge/rapier3d-compat` (`await NodePhysics.create()`)
 - `src/game/views/` — THREE meshes reconciled to sim entities by id (`PlayerView` / `EnemyView` / `BombView` / `Views`)
 - `src/game/Game.ts` — client orchestrator: builds `PlayerInput` from keyboard/mouse, runs the fixed-step sim loop, syncs views/HUD/juice
-- `src/game/Particles.ts` — additive shader particle pool (client-only)
+- `src/game/Particles.ts` — additive shader particle pool (client-only), irregular hand-painted splat shader
+- `src/game/Art.ts` — toon material factory, ink-outline shells, vertex jitter (client-only)
+- `src/game/textures.ts` — deterministic procedural canvas textures: painted floor/walls, sky dome, signs, scorch/chalk decals (client-only)
 - `src/game/Input.ts`, `Sfx.ts` (WebAudio), `Camera.ts`, `Arena.ts`, `Renderer.ts` — client-only
+- `src/game/Renderer.ts` — `EffectComposer`: RenderPass → UnrealBloomPass (threshold 1.15) → stylize ShaderPass (vignette, grain, chromatic aberration) → OutputPass
+- `src/game/Arena.ts` — painted floor/walls, sky dome, props, chalk decals, dust; `explodeFx()` scorch decal + shockwave ring
 - `src/state/gameStore.ts` — HUD state (hp/wave/score/bombs); DOM in `src/main.ts` subscribes
+
+## Deployment (production)
+
+- Live: **https://kebabom.awislabs.com** — nginx on `ubuntu@43.134.175.91` (Node 22, npm 10.9.9)
+- Docroot: `/var/www/kebaboom/dist` (nginx site `kebabom.awislabs.com`, Certbot TLS). `/api/` proxies to the scoreboard API on `127.0.0.1:3100` (`kebaboom-scoreboard.service`, runs `src/server/scoreboard.mjs`, SQLite at `/var/www/kebaboom/scoreboard.db` — never delete it)
+- Deploy: push to `main`, then on the box run `/var/www/kebaboom/deploy.sh` — it fetches `main`, `npm install`, `npm run build`, atomically swaps `dist`, and restarts the scoreboard service. No nginx reload needed (static files only)
+- `deploy.sh` uses `npm install`, not `npm ci`: the lockfile resolves cleanly under local npm 11 but not the box's npm 10.9.9
+- Verify after deploy: `curl https://kebabom.awislabs.com/` and `curl "https://kebabom.awislabs.com/api/scores?scope=all&limit=3&tz=480"` should both return 200
 
 ## Controls (desktop)
 
