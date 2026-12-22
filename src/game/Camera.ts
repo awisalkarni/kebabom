@@ -10,7 +10,7 @@ export class Camera {
 
   constructor() {
     this.three = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-    this.basePosition.set(0, 32, 30);
+    this.basePosition.set(0, 36, 32);
     this.sync();
   }
 

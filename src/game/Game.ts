@@ -175,6 +175,7 @@ export class Game {
       this.sim.processRemovals();
       this.views.sync(this.sim, frameDt);
       this.particles.update(frameDt);
+      this.arena.update(frameDt);
       this.updateCamera(frameDt);
       this.updateJuice(frameDt);
       this.syncHud();
@@ -245,6 +246,7 @@ export class Game {
   }
 
   private onExplosionJuice(origin: { x: number; y: number; z: number }, options: { color: [number, number, number]; secondaryColor: [number, number, number]; shakeTrauma: number }) {
+    this.arena.explodeFx(origin);
     const o = new THREE.Vector3(origin.x, origin.y, origin.z);
     this.particles.burst(o, 60, [options.color, options.secondaryColor], 4, 14, 0.35, 0.9, -14, 0.4, 1.3);
     this.particles.burst(o.clone().add(new THREE.Vector3(0, 0.3, 0)), 18, [[0.6, 0.62, 0.66]], 2, 8, 0.2, 0.5, 8, 0.25, 0.6);

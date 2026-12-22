@@ -8,9 +8,9 @@ html,
 body {
   height: 100%;
   overflow: hidden;
-  background: #1a2330;
+  background: #2b3f66;
   font-family: system-ui, -apple-system, sans-serif;
-  color: #e8eef5;
+  color: #fff3d6;
   user-select: none;
 }
 
@@ -39,10 +39,13 @@ body {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 42px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #ffe35c;
+  -webkit-text-stroke: 2px #2c1a08;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 #2c1a08, 0 8px 18px rgba(0, 0, 0, 0.55);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s;
@@ -75,16 +78,17 @@ body {
 
 .hud-health .bar {
   width: 180px;
-  height: 12px;
-  border-radius: 6px;
-  background: rgba(10, 14, 20, 0.6);
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(20, 14, 8, 0.75);
+  border: 2px solid #14100c;
   overflow: hidden;
 }
 
 #hp-fill {
   height: 100%;
   width: 100%;
-  background: #4cd964;
+  background: linear-gradient(180deg, #8ff57a, #4cd964 55%, #2fae4a);
   transition: width 0.12s, background 0.12s;
 }
 
@@ -95,10 +99,13 @@ body {
 
 .hud-item {
   font-size: 15px;
-  font-weight: 700;
-  background: rgba(10, 14, 20, 0.6);
+  font-weight: 800;
+  color: #fff3d6;
+  background: rgba(20, 14, 8, 0.72);
+  border: 2px solid #14100c;
   padding: 5px 12px;
   border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(20, 16, 12, 0.8);
 }
 
 #fps {

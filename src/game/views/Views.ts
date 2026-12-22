@@ -17,7 +17,7 @@ export class Views {
   }
 
   sync(sim: Simulation, dt: number) {
-    this.player.sync(sim.player);
+    this.player.sync(sim.player, dt);
 
     const seenEnemies = new Set<number>();
     for (const enemy of sim.enemies) {
